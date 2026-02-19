@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Codetique | Professional Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= HEADER ================= -->
+<header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">Code <span class="text-blue-600">tique</span></h1>
+        <nav class="space-x-6 hidden md:block">
+            <a href="#skills" class="hover:text-blue-600">Skills</a>
+            <a href="#projects" class="hover:text-blue-600">Projects</a>
+            <a href="#experience" class="hover:text-blue-600">Experience</a>
+            <a href="#contact" class="hover:text-blue-600">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="py-20 bg-gradient-to-r from-blue-100 to-white">
+    <div class="container mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+            <h2 class="text-4xl font-bold mb-4">
+                Frontend Developer & <span class="text-blue-600">UI/UX Designer</span>
+            </h2>
+            <p class="mb-6 text-gray-600">
+                I create modern, responsive websites and applications with clean code and beautiful user experience.
+            </p>
+        </div>
+        <div class="flex justify-center">
+            <img src="https://picsum.photos/400" class="rounded-full w-64 h-64 object-cover shadow-lg">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-10">Technical Skills</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <div class="p-6 border rounded-lg shadow">
+                <h3 class="font-bold mb-3">HTML / CSS</h3>
+                <div class="bg-gray-200 h-2 rounded">
+                    <div class="bg-blue-600 h-2 rounded w-[95%]"></div>
+                </div>
+            </div>
+
+            <div class="p-6 border rounded-lg shadow">
+                <h3 class="font-bold mb-3">JavaScript</h3>
+                <div class="bg-gray-200 h-2 rounded">
+                    <div class="bg-blue-600 h-2 rounded w-[90%]"></div>
+                </div>
+            </div>
+
+            <div class="p-6 border rounded-lg shadow">
+                <h3 class="font-bold mb-3">React</h3>
+                <div class="bg-gray-200 h-2 rounded">
+                    <div class="bg-blue-600 h-2 rounded w-[88%]"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="py-20 bg-gray-100">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-12">Featured Projects</h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Logo Designs -->
+            <div onclick="openGallery('logo')" class="cursor-pointer bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
+                <img src="https://picsum.photos/600/400?10" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Logo Designs</h3>
+                    <p class="text-gray-600">Creative and modern brand logo collections.</p>
+                </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div onclick="openGallery('thumbnail')" class="cursor-pointer bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
+                <img src="https://picsum.photos/600/400?11" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">YouTube Thumbnails</h3>
+                    <p class="text-gray-600">Eye-catching thumbnails designed for engagement.</p>
+                </div>
+            </div>
+
+            <!-- Website Designs -->
+            <div onclick="openGallery('website')" class="cursor-pointer bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
+                <img src="https://picsum.photos/600/400?12" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="font-bold text-xl mb-2">Website Designs</h3>
+                    <p class="text-gray-600">Modern and responsive website UI designs.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= GALLERY MODAL ================= -->
+<div id="galleryModal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+    <div class="bg-white max-w-5xl w-full mx-4 p-6 rounded-xl relative overflow-y-auto max-h-[90vh]">
+
+        <button onclick="closeGallery()" class="absolute top-4 right-4 text-gray-600 text-2xl font-bold">
+            ✕
+        </button>
+
+        <h3 id="galleryTitle" class="text-2xl font-bold mb-6"></h3>
+
+        <div id="galleryImages" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+</div>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center mb-10">Professional Experience</h2>
+        <div class="space-y-8 max-w-3xl mx-auto">
+            <div class="p-6 border rounded-lg shadow">
+                <span class="text-blue-600 font-medium">2022 - Present</span>
+                <h3 class="font-bold text-xl">Senior Frontend Developer</h3>
+                <p class="text-gray-600">Tech Innovations Inc.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-20 bg-blue-600 text-white">
+    <div class="container mx-auto px-6 max-w-xl">
+        <h2 class="text-3xl font-bold text-center mb-8">Get In Touch</h2>
+        <form class="space-y-6 bg-white p-8 rounded-lg text-gray-800 shadow">
+            <input type="text" placeholder="Full Name" class="w-full p-3 border rounded">
+            <input type="email" placeholder="Email Address" class="w-full p-3 border rounded">
+            <textarea rows="4" placeholder="Message" class="w-full p-3 border rounded"></textarea>
+            <button class="bg-blue-600 text-white px-6 py-3 rounded w-full hover:bg-blue-700">
+                Send Message
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-white py-6 text-center">
+    © <script>document.write(new Date().getFullYear())</script> Codetique. All rights reserved.
+</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+const galleries = {
+    logo: {
+        title: "Logo Designs",
+        images: [
+            "images/logo1.jpg",
+            "images/logo2.jpg",
+            "images/logo3.jpg"
+        ]
+    },
+    thumbnail: {
+        title: "YouTube Thumbnails",
+        images: [
+            "images/thumb1.jpg",
+            "images/thumb2.jpg",
+            "images/thumb3.jpg"
+        ]
+    },
+    website: {
+        title: "Website Designs",
+        images: [
+            "images/web1.jpg",
+            "images/web2.jpg",
+            "images/web3.jpg"
+        ]
+    }
+};
+
+function openGallery(type) {
+    const modal = document.getElementById("galleryModal");
+    const galleryTitle = document.getElementById("galleryTitle");
+    const galleryImages = document.getElementById("galleryImages");
+
+    galleryImages.innerHTML = "";
+    galleryTitle.innerText = galleries[type].title;
+
+    galleries[type].images.forEach(img => {
+        galleryImages.innerHTML += `
+            <img src="${img}" 
+                 class="rounded-lg shadow hover:scale-105 transition duration-300 cursor-pointer">
+        `;
+    });
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+}
+
+function closeGallery() {
+    const modal = document.getElementById("galleryModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+}
+</script>
+
+</body>
+</html>
